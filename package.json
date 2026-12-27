@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node --test tests/",
     "build:places": "node scripts/build-places.mjs",
+    "load:sources": "node scripts/load-sources.mjs",
     "deploy:web": "wrangler pages deploy web --project-name goodtimes --branch main --commit-dirty=true",
     "db:schema": "wrangler d1 execute goodtimes --remote --file db/schema.sql --config worker/wrangler.toml"
   },

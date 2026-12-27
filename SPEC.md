@@ -45,7 +45,7 @@ Rules:
 - AI runs **only in the hourly collector**, never on page load. Cloudflare Workers AI first, Groq as backup. **Never** auto-switch to a paid plan; stop AI when the daily budget is used up.
 - AI may only use facts from the collected descriptions; the prompt forbids adding facts. Detailed needs at least 2 primary sources. **Length follows the facts:** if the merged descriptions hold fewer than ~120 words of distinct facts, Detailed shows Medium. Never pad.
 - Prioritise the AI budget: City stories first, then India, then World, highest-ranked first.
-- If any source for a story has `ai_rewrite=no`, or AI is unavailable/budget used, Detailed shows Medium plus "Read more at <publisher>".
+- If any source for a story has `ai_rewrite=no` (or `check`, which counts as no until its terms are checked), or AI is unavailable/budget used, Detailed shows Medium plus "Read more at <publisher>".
 - Don't label AI text, but always show the sources.
 
 ## 6. Coverage tiers (audit 27 Dec 2026)

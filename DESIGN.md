@@ -32,7 +32,7 @@ Breakpoints at 1024 and 640 px. Works down to 320 px. The controls bar wraps, an
 Visible focus rings in the accent colour, the combobox uses ARIA (`role=combobox`, `listbox`, `aria-activedescendant`), contrast ≥ 4.5:1, and the edition region is `aria-live=polite`.
 
 ## Data model (D1)
-- `sources(id, country, level, coverage, publisher, feed_url, role, status, ai_rewrite, notes)`
+- `sources(id, key, country, level, coverage, publisher, feed_url, role, status, ai_rewrite, photo, notes, in_csv, health_disabled_at)`: loaded by `npm run load:sources`; `key` = feed_url (or `todo:<publisher>|<coverage>`); `health_disabled_at` is set by T6 and survives reloads.
 - `source_health(source_id, run_at, http, items, described, newest_hours, error)`
 - `stories(id, title, short_text, medium_text, detailed_json, image_url, image_credit, topic, level, city_id, published_at, first_seen, rank)`
 - `story_sources(story_id, source_id, url, description)`

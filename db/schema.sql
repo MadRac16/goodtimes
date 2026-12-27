@@ -1,16 +1,20 @@
 -- The GoodTimes D1 schema (DESIGN.md data model + T0 editions table)
 CREATE TABLE IF NOT EXISTS sources (
   id INTEGER PRIMARY KEY,
+  key TEXT NOT NULL UNIQUE,              -- feed_url, or "todo:<publisher>|<coverage>" when there is no feed yet
   country TEXT NOT NULL,
   level TEXT NOT NULL,
   coverage TEXT,
   publisher TEXT NOT NULL,
-  feed_url TEXT NOT NULL UNIQUE,
+  feed_url TEXT UNIQUE,
   role TEXT NOT NULL CHECK (role IN ('primary','rank_only')),
   status TEXT NOT NULL CHECK (status IN ('active','retry','todo','disabled')),
   ai_rewrite TEXT NOT NULL CHECK (ai_rewrite IN ('yes','no','check')),
   photo TEXT,
-  notes TEXT
+  notes TEXT,
+  in_csv INTEGER NOT NULL DEFAULT 1,
+  health_disabled_at TEXT,               -- set by source health auto-disable (T6); survives CSV reloads
+  CHECK (feed_url IS NOT NULL OR status = 'todo')
 );
 CREATE INDEX IF NOT EXISTS idx_sources_status ON sources(status);
 
