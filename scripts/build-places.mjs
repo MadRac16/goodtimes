@@ -109,11 +109,13 @@ async function main() {
 
   // Hand-made extras: rename a nearby GeoNames place to the common spelling, or add a missing place.
   const extras = readFileSync(new URL("data/place_extras.csv", ROOT), "utf8").trim().split(/\r?\n/).slice(1).map((l) => {
-    const [name, aliases, lat, lon, state] = l.split(",");
-    return { name, aliases: aliases ? aliases.split(";") : [], lat: +lat, lon: +lon, state };
+    const [name, aliases, lat, lon, state, parent] = l.split(",");
+    return { name, aliases: aliases ? aliases.split(";") : [], lat: +lat, lon: +lon, state, parent };
   });
   let nextExtraId = -1;
   for (const x of extras) {
+    const parentId = x.parent ? editions.find((e) => e.name === x.parent)?.id : undefined;
+    if (x.parent && !parentId) throw new Error(`place_extras.csv: unknown parent edition "${x.parent}"`);
     const key = normalize(x.name);
     const near = all.find((p) => p.state === x.state && km(p.lat, p.lon, x.lat, x.lon) < 5 &&
       [p.name, p.ascii, ...p.alt.split(",")].some((a) => normalize(plain(a)) === key));
@@ -121,8 +123,9 @@ async function main() {
       near.alt = `${near.name},${near.alt},${x.aliases.join(",")}`;
       near.name = x.name;
       near.featured = true;
+      near.parentOverride = parentId;
     } else {
-      all.push({ id: nextExtraId--, name: x.name, ascii: x.name, alt: x.aliases.join(","), lat: x.lat, lon: x.lon, state: x.state, pop: 0, featured: true });
+      all.push({ id: nextExtraId--, name: x.name, ascii: x.name, alt: x.aliases.join(","), lat: x.lat, lon: x.lon, state: x.state, pop: 0, featured: true, parentOverride: parentId });
     }
   }
 
@@ -146,7 +149,7 @@ async function main() {
   const usedStates = new Set();
   for (const p of places) {
     const aliases = aliasesFor(p.name, p.ascii, p.alt);
-    const parent = editionIds.has(p.id) ? 0 : nearEdition(p.lat, p.lon, AREA_KM)?.p.id || 0;
+    const parent = editionIds.has(p.id) ? 0 : p.parentOverride || nearEdition(p.lat, p.lon, AREA_KM)?.p.id || 0;
     const entry = [p.id, p.name, p.state, p.pop, +p.lat.toFixed(3), +p.lon.toFixed(3), parent, aliases, soundKey(p.name)];
     if (p.featured) entry.push(1);
     usedStates.add(p.state);

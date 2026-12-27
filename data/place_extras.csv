@@ -1,3 +1,6 @@
-name,aliases,lat,lon,state_code,reason
-Dadar,,19.0178,72.8478,16,GeoNames lists Dadar only as an area (class L); added as a place
-Borivali,,19.2287,72.8564,16,GeoNames spells it Borivli; renamed to the common spelling
+name,aliases,lat,lon,state_code,parent,reason
+Dadar,,19.0178,72.8478,16,,GeoNames lists Dadar only as an area (class L); added as a place
+Borivali,,19.2287,72.8564,16,,GeoNames spells it Borivli; renamed to the common spelling
+Mulund,,19.165,72.961,16,Mumbai,In Mumbai but nearest to Thane's centre (owner decision 27 Dec 2026)
+Mulund West,,19.176,72.952,16,Mumbai,In Mumbai but nearest to Thane's centre
+Bhandup,,19.15,72.933,16,Mumbai,In Mumbai but nearest to Thane's centre

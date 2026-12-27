@@ -70,6 +70,7 @@ const cases = [
   ["Kalyan", "Kalyan", "Maharashtra", "Thane"], ["Indore", "Indore", "Madhya Pradesh", null],
   ["Leh", "Leh", "Ladakh", null],
   ["dad", "Dadar", "Maharashtra", "Mumbai"], // SPEC §3.1 example: still typing
+  ["Mulund", "Mulund", "Maharashtra", "Mumbai"], ["Bhandup", "Bhandup", "Maharashtra", "Mumbai"], // owner: Mumbai, not Thane
 ];
 
 for (const [q, name, state, parent] of cases) {

@@ -5,7 +5,7 @@
 - **Deploy:** `npm run deploy:web` (Pages); `npm test` (set SITE_URL for the live check). Cloudflare login: `wrangler login --browser=false`, open link in Opera.
 - **Key decisions:** collector = GitHub Actions hourly at :17; editions in D1 + edge cache (no KV); AI stop 9,000 Neurons / 90 Groq calls a day (confirm T10); places: pop>0 + within 20 km of big/edition cities; parent = nearest edition ≤20 km weighted by size (Kalyan→Thane).
 - **Identity:** commits as MadRac16 (359146912+MadRac16@users.noreply.github.com), repo-local only; owner pushes from own cmd with device-code sign-in.
-- **Open issues:** Mulund maps to Thane (it is in Mumbai); fix via data/place_extras.csv if owner wants. GeoNames credit due on About page (T12).
+- **Open issues:** GeoNames credit due on About page (T12). Mulund, Mulund West, Bhandup set to Mumbai via data/place_extras.csv (owner).
 - **Borrowed PC rule:** at every "end session": `git credential-manager github logout MadRac16`, `wrangler logout`, owner signs out of GitHub and Cloudflare in Opera.
 - **Techniques adopted:** git checkpoints; tests first; shared search code between build and browser; secrets only in GitHub Actions secrets.
-- **Tests:** 61/61 pass (incl. 50 SPEC searches + "dad" + live site). **Last security review:** none yet.
+- **Tests:** 63/63 pass (incl. 50 SPEC searches + "dad" + live site). **Last security review:** none yet.
