@@ -88,7 +88,7 @@ Returns HTTP 429 when exceeded. The exact limits for your account are shown on t
 | Groq backup | 1 request per story | 100 / day | about 100 Detailed stories / day |
 | AI-eligible stories | only 21 of 105 sources allow AI, and every merged source must allow it | — | well under the budget |
 | Edition API | 1 Worker request per page view | 100,000 / day | fine for a personal site |
-| KV editions | 38 local editions (20 strong + 18 thin) × 24 h = 912 writes / day | 1,000 / day | **91 %, see open question** |
+| D1 editions | 38 local editions (20 strong + 18 thin) × 24 h = 912 writes / day | KV: 1,000 / day → moved to D1 (100,000 / day) | ~1 % of D1 (see §4) |
 
 ## 3. Decision: collector host = **GitHub Actions** (the SPEC §8 fallback)
 Why the Worker-in-batches plan is too tight:
@@ -105,5 +105,8 @@ The plan:
 - **Cloudflare Worker:** keeps only `/api/edition`, `/api/places` and `/status`, each a light read within 10 ms. It uses no Cron Triggers.
 - **Dropped runs:** the edition simply stays one hour older. Nothing breaks.
 
-## 4. Open question (needs owner decision before T1)
-SPEC §8 stores pre-built editions in KV. Rebuilding 38 editions every hour uses 912 of the 1,000 free KV writes a day, leaving almost no headroom. See the options in the T0 report.
+## 4. Decision: editions stored in D1, not KV (owner approved, 27 Dec 2026)
+Rebuilding 38 editions every hour in KV would use 912 of the 1,000 free writes a day. Instead:
+- The collector builds the editions each hour and writes them to a D1 `editions` table, one row per city. That is about 912 of 100,000 free D1 writes a day (~1 %).
+- The API Worker reads one row per request and keeps it in Cloudflare's free edge cache (Cache API) for 1 h.
+- KV is not used.
