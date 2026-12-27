@@ -6,5 +6,6 @@
 - **Key decisions:** collector = GitHub Actions hourly at :17 (Workers Free = 10 ms CPU); editions in D1 `editions` table + edge cache (no KV); AI stop at 9,000 Neurons / 90 Groq calls per day (confirm at T10).
 - **Identity:** all commits and the GitHub account use MadRac16 (359146912+MadRac16@users.noreply.github.com), set for this repo only.
 - **Open issues:** none.
+- **Borrowed PC rule:** at every "end session": remove the GitHub key (`git credential-manager github logout MadRac16`), run `wrangler logout`, and the owner signs out of GitHub and Cloudflare in Opera. Pushes are run by the owner in their own cmd (device-code sign-in).
 - **Techniques adopted:** git checkpoints; secrets only in GitHub Actions secrets.
 - **Tests:** 7/7 pass (6 local + live site). **Last security review:** none yet.
