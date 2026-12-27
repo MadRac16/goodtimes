@@ -1,0 +1,6 @@
+Fonts in this folder are self-hosted copies (Latin subset, WOFF2, via Fontsource) of:
+- UnifrakturMaguntia — SIL Open Font License 1.1
+- Playfair Display — SIL Open Font License 1.1
+- PT Serif — SIL Open Font License 1.1
+- Oswald — SIL Open Font License 1.1
+Licence text: https://openfontlicense.org/open-font-license-official-text/
