@@ -103,7 +103,7 @@ export function attachCombobox({ input, list, box, onPick, places = createPlaceS
       hits = res; active = hits.length ? 0 : -1;
       draw(hits.length ? "" : "No places found in India.");
     } catch {
-      if (my === seq) draw("Search all places is not available right now.");
+      if (my === seq) { photon = false; draw("Search all places is not available right now. Try again in a moment."); }
     }
   }
   function pick(i) {
