@@ -1,11 +1,11 @@
 # STATUS — The GoodTimes
-- **Milestone:** T1 done. Live: https://goodtimes-9sm.pages.dev (masthead, self-hosted fonts, colours). Version: none yet.
-- **Done:** T0 LIMITS.md; T1 scaffold (web/, worker/ stub, db/schema.sql applied to live D1 `goodtimes`, Pages project `goodtimes`).
-- **Next 3 actions:** 1) first push to MadRac16/goodtimes (owner signs in) 2) T2 place-index build script 3) deploy the API Worker when it has real endpoints (T7).
-- **Deploy:** `npm run deploy:web` (Pages); `npm test` (set SITE_URL for the live check). Cloudflare login is via `wrangler login --browser=false`, opened in Opera.
-- **Key decisions:** collector = GitHub Actions hourly at :17 (Workers Free = 10 ms CPU); editions in D1 `editions` table + edge cache (no KV); AI stop at 9,000 Neurons / 90 Groq calls per day (confirm at T10).
-- **Identity:** all commits and the GitHub account use MadRac16 (359146912+MadRac16@users.noreply.github.com), set for this repo only.
-- **Open issues:** none.
-- **Borrowed PC rule:** at every "end session": remove the GitHub key (`git credential-manager github logout MadRac16`), run `wrangler logout`, and the owner signs out of GitHub and Cloudflare in Opera. Pushes are run by the owner in their own cmd (device-code sign-in).
-- **Techniques adopted:** git checkpoints; secrets only in GitHub Actions secrets.
-- **Tests:** 7/7 pass (6 local + live site). **Last security review:** none yet.
+- **Milestone:** T2 done (place index). Live: https://goodtimes-9sm.pages.dev (masthead only). Version: none yet.
+- **Done:** T0 LIMITS.md; T1 scaffold + live Pages + D1 schema; T2 `npm run build:places` → web/places/ (43,956 places, 440 shards, 3.09 MB).
+- **Next 3 actions:** 1) owner pushes T2 2) T3 city search UI (reuse `rankPlaces` in web/js/placekey.js) 3) deploy the API Worker at T7.
+- **Deploy:** `npm run deploy:web` (Pages); `npm test` (set SITE_URL for the live check). Cloudflare login: `wrangler login --browser=false`, open link in Opera.
+- **Key decisions:** collector = GitHub Actions hourly at :17; editions in D1 + edge cache (no KV); AI stop 9,000 Neurons / 90 Groq calls a day (confirm T10); places: pop>0 + within 20 km of big/edition cities; parent = nearest edition ≤20 km weighted by size (Kalyan→Thane).
+- **Identity:** commits as MadRac16 (359146912+MadRac16@users.noreply.github.com), repo-local only; owner pushes from own cmd with device-code sign-in.
+- **Open issues:** Mulund maps to Thane (it is in Mumbai); fix via data/place_extras.csv if owner wants. GeoNames credit due on About page (T12).
+- **Borrowed PC rule:** at every "end session": `git credential-manager github logout MadRac16`, `wrangler logout`, owner signs out of GitHub and Cloudflare in Opera.
+- **Techniques adopted:** git checkpoints; tests first; shared search code between build and browser; secrets only in GitHub Actions secrets.
+- **Tests:** 61/61 pass (incl. 50 SPEC searches + "dad" + live site). **Last security review:** none yet.

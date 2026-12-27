@@ -1,0 +1,3 @@
+name,aliases,lat,lon,state_code,reason
+Dadar,,19.0178,72.8478,16,GeoNames lists Dadar only as an area (class L); added as a place
+Borivali,,19.2287,72.8564,16,GeoNames spells it Borivli; renamed to the common spelling

@@ -63,7 +63,7 @@ Accounts, comments, other languages, places outside India, push notifications, p
 - **Storage:** D1 holds `sources`, `source_health`, `stories`, `story_sources` and `editions` (pre-built per city each hour by the collector). No KV: the free 1,000 writes/day is too tight (T0, LIMITS.md).
 - **API Worker:** `GET /api/edition?city=<id>&topics=..&len=..` returns the edition from the edge cache (1 h), or reads it from the D1 `editions` table. Also `/api/places?q=` and `/status`.
 - **T0 decision:** the collector runs in GitHub Actions (the fallback above), because Workers Free allows only 10 ms of CPU per run. See LIMITS.md.
-- **Place index:** a build script converts the GeoNames India dump into a compact, prefix-sharded JSON served from Pages. It includes names, alternate names, a sound key, state, population, lat/lon and parent city.
+- **Place index:** a build script (`npm run build:places`) converts the GeoNames India dump into a compact, prefix-sharded JSON served from Pages (`web/places/`, ~3.1 MB, ~44,000 places). It includes names, alternate names, a sound key, state, population, lat/lon and parent city. Included: every place with a population figure, plus every place within 20 km of a city of 300,000+ or an edition city. **Parent city (T2 decision):** a place within 20 km of a strong/thin city is an area of the nearest one, with bigger cities reaching further (distance ÷ population^0.25), so Borivali→Mumbai and Kalyan→Thane. Hand-picked fixes live in `data/place_extras.csv`. Credit "Place data: GeoNames, CC-BY 4.0" on the About page.
 - **Weather:** Open-Meteo, called from the browser and cached for 30 min.
 
 ## 9. Acceptance tests
