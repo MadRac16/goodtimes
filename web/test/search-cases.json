@@ -1,0 +1,33 @@
+{
+  "note": "SPEC §9.1 search test: [query, expected name, state, parent edition or null]. Aurangabad is checked separately (2 results with states).",
+  "cases": [
+    ["Mumbai", "Mumbai", "Maharashtra", null], ["Bombay", "Mumbai", "Maharashtra", null],
+    ["Dadar", "Dadar", "Maharashtra", "Mumbai"], ["Borivali", "Borivali", "Maharashtra", "Mumbai"],
+    ["Andheri", "Andheri", "Maharashtra", "Mumbai"], ["Navsari", "Navsari", "Gujarat", null],
+    ["Navasari", "Navsari", "Gujarat", null], ["Surat", "Surat", "Gujarat", null],
+    ["Adajan", "Adajan", "Gujarat", "Surat"], ["Vadodara", "Vadodara", "Gujarat", null],
+    ["Baroda", "Vadodara", "Gujarat", null], ["Ahmedabad", "Ahmedabad", "Gujarat", null],
+    ["Kolkata", "Kolkata", "West Bengal", null], ["Calcutta", "Kolkata", "West Bengal", null],
+    ["Chennai", "Chennai", "Tamil Nadu", null], ["Madras", "Chennai", "Tamil Nadu", null],
+    ["Bengaluru", "Bengaluru", "Karnataka", null], ["Bangalore", "Bengaluru", "Karnataka", null],
+    ["Bengluru", "Bengaluru", "Karnataka", null], ["Hyderabad", "Hyderabad", "Telangana", null],
+    ["Secunderabad", "Secunderabad", "Telangana", "Hyderabad"], ["Pune", "Pune", "Maharashtra", null],
+    ["Poona", "Pune", "Maharashtra", null], ["Kochi", "Kochi", "Kerala", null], ["Cochin", "Kochi", "Kerala", null],
+    ["Thiruvananthapuram", "Thiruvananthapuram", "Kerala", null], ["Trivandrum", "Thiruvananthapuram", "Kerala", null],
+    ["Gurugram", "Gurugram", "Haryana", null], ["Gurgaon", "Gurugram", "Haryana", null],
+    ["Noida", "Noida", "Uttar Pradesh", null], ["Delhi", "Delhi", "Delhi", null],
+    ["New Delhi", "New Delhi", "Delhi", "Delhi"], ["Prayagraj", "Prayagraj", "Uttar Pradesh", null],
+    ["Allahabad", "Prayagraj", "Uttar Pradesh", null], ["Varanasi", "Varanasi", "Uttar Pradesh", null],
+    ["Banaras", "Varanasi", "Uttar Pradesh", null], ["Mysuru", "Mysuru", "Karnataka", null],
+    ["Mysore", "Mysuru", "Karnataka", null], ["Mangaluru", "Mangaluru", "Karnataka", null],
+    ["Mangalore", "Mangaluru", "Karnataka", null], ["Panaji", "Panaji", "Goa", null], ["Panjim", "Panaji", "Goa", null],
+    ["Vizag", "Visakhapatnam", "Andhra Pradesh", null], ["Puducherry", "Puducherry", "Puducherry", null],
+    ["Pondicherry", "Puducherry", "Puducherry", null], ["Thane", "Thane", "Maharashtra", null],
+    ["Kalyan", "Kalyan", "Maharashtra", "Thane"], ["Indore", "Indore", "Madhya Pradesh", null],
+    ["Leh", "Leh", "Ladakh", null]
+  ],
+  "extra": [
+    ["dad", "Dadar", "Maharashtra", "Mumbai"],
+    ["Mulund", "Mulund", "Maharashtra", "Mumbai"], ["Bhandup", "Bhandup", "Maharashtra", "Mumbai"]
+  ]
+}

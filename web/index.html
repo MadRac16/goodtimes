@@ -13,7 +13,20 @@
 <body>
 <div class="wrap">
   <header class="mast"><h1>The GoodTimes</h1><p>Trusted news, tailored to your interests.</p></header>
+  <section class="ctl" aria-label="Edition settings">
+    <div class="sb" id="sb"><label class="lbl" for="q">Your city</label>
+      <input id="q" role="combobox" aria-expanded="false" aria-controls="dd" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type your city or area">
+      <ul class="dd" id="dd" role="listbox" aria-label="Places" hidden></ul></div>
+  </section>
   <main id="edition" aria-live="polite"></main>
 </div>
+<script type="module">
+  import { attachCombobox } from "/js/search.js";
+  const $ = (id) => document.getElementById(id);
+  attachCombobox({ input: $("q"), list: $("dd"), box: $("sb"), onPick: (place) => {
+    window.goodtimesCity = place;
+    document.dispatchEvent(new CustomEvent("citychange", { detail: place }));
+  } });
+</script>
 </body>
 </html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Search test — The GoodTimes</title>
+<link rel="stylesheet" href="/css/theme.css">
+<style>
+  table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+  .pass{color:#8fc98f}.fail{color:var(--ac);font-weight:700}#summary{font:500 20px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 style="font-family:var(--f-head)">City search test (SPEC §9.1)</h1>
+  <p id="summary">Running…</p>
+  <table><thead><tr><th>#</th><th>Typed</th><th>Expected in top 3</th><th>Top 3 found → edition</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<script type="module">
+  import { createPlaceSearch } from "/js/search.js";
+  import { runSearchCases } from "/test/run-cases.js";
+  const data = await fetch("/test/search-cases.json").then((r) => r.json());
+  const results = await runSearchCases(createPlaceSearch().search, data);
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+  document.getElementById("rows").innerHTML = results.map((r, i) =>
+    `<tr><td>${i + 1}</td><td>${esc(r.q)}${r.spec ? "" : " <small>(extra)</small>"}</td><td>${esc(r.want)}</td><td>${esc(r.got)}</td><td class="${r.ok ? "pass" : "fail"}">${r.ok ? "PASS" : "FAIL"}</td></tr>`).join("");
+  const spec = results.filter((r) => r.spec), extra = results.filter((r) => !r.spec);
+  const s = document.getElementById("summary");
+  s.textContent = `SPEC searches: ${spec.filter((r) => r.ok).length}/${spec.length} passed · extra: ${extra.filter((r) => r.ok).length}/${extra.length}`;
+  s.className = results.every((r) => r.ok) ? "pass" : "fail";
+  s.dataset.done = "1";
+</script>
+</body>
+</html>

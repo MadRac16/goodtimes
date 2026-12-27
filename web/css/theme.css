@@ -23,8 +23,24 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .mast h1{font:400 clamp(44px,8vw,84px)/1 var(--f-mast);margin:0}
 .mast p{margin:6px 0 0;font-style:italic;color:var(--mu)}
 
+.ctl{display:grid;grid-template-columns:minmax(220px,1fr) 2fr auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--rule)}
+.lbl{display:block;color:var(--mu);margin-bottom:4px}
+.sb{position:relative}
+.sb input{width:100%;font:inherit;padding:10px 12px;background:var(--sf);color:var(--ink);border:1px solid var(--rule);border-radius:3px}
+.sb input::placeholder{color:var(--mu)}
+.sb.open input{border-radius:3px 3px 0 0;background:var(--dd);color:var(--bg)}
+.dd{position:absolute;left:0;right:0;top:100%;background:var(--dd);color:var(--bg);border:1px solid #d8c9ac;border-top:0;border-radius:0 0 3px 3px;list-style:none;margin:0;padding:0;z-index:5;max-height:300px;overflow:auto}
+.dd li{padding:8px 12px;cursor:pointer}
+.dd li small{color:#6b5f4d;margin-left:6px}
+.dd li.on,.dd li[role=option]:hover{background:var(--ddh)}
+.dd li.all{border-top:1px solid #d8c9ac;font-style:italic}
+.dd li.note,.dd li.credit{cursor:default;color:#6b5f4d;font-size:13px}
+.dd li.credit{border-top:1px solid #d8c9ac}
+@media (max-width:1024px){.ctl{grid-template-columns:1fr}}
+
 @media print{
   body{background:#fff;color:#000}
   .mast{border-color:#000}
   .mast p{color:#000}
+  .ctl{display:none}
 }
