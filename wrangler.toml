@@ -1,0 +1,9 @@
+# Cloudflare Pages project (site + /status and later /api/* functions). Free plan only.
+name = "goodtimes"
+pages_build_output_dir = "web"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "goodtimes"
+database_id = "894a9acc-87ab-4158-8761-f74c5e9f4352"

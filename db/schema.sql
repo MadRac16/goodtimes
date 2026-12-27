@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS source_health (
   described INTEGER,
   newest_hours REAL,
   error TEXT,
+  retry_after TEXT,                      -- set when a feed answers 429 with Retry-After; skipped until then
   PRIMARY KEY (source_id, run_at)
 );
 

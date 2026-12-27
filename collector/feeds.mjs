@@ -53,9 +53,9 @@ const toHttps = (u) => (u && /^https?:\/\//i.test(u) ? u : null);
 export function parseFeed(xml) {
   const doc = parser.parse(xml);
   let items = [], kind;
-  if (doc.rss?.channel) { kind = "rss"; items = arr(doc.rss.channel.item); }
-  else if (doc.feed) { kind = "atom"; items = arr(doc.feed.entry); }
-  else if (doc["rdf:RDF"]) { kind = "rdf"; items = arr(doc["rdf:RDF"].item); }
+  if (doc.rss && "channel" in doc.rss) { kind = "rss"; items = arr(doc.rss.channel?.item); }
+  else if (doc.feed !== undefined) { kind = "atom"; items = arr(doc.feed?.entry); }
+  else if (doc["rdf:RDF"] !== undefined) { kind = "rdf"; items = arr(doc["rdf:RDF"]?.item); }
   else throw new Error("Not an RSS, Atom or RDF feed");
 
   return items.map((it) => {

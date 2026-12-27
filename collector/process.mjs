@@ -21,7 +21,7 @@ export function processRun(fetched, existing, cities, now = new Date()) {
   const health = [];
   const candidates = [];
   for (const f of fetched) {
-    const h = { source_id: f.source.id, run_at: now.toISOString(), http: f.http ?? null, items: 0, described: 0, newest_hours: null, error: f.error ?? null };
+    const h = { source_id: f.source.id, run_at: now.toISOString(), http: f.http ?? null, items: 0, described: 0, newest_hours: null, error: f.error ?? null, retry_after: f.retryAfter ?? null };
     health.push(h);
     if (!f.xml) continue;
     let items;
@@ -88,7 +88,7 @@ export function processRun(fetched, existing, cities, now = new Date()) {
     }
     for (const l of s.links) sql.push(`INSERT OR IGNORE INTO story_sources (story_id, source_id, url, description) VALUES (${[s.id, l.source_id, l.url, l.description].map(lit).join(", ")});`);
   }
-  for (const h of health) sql.push(`INSERT OR REPLACE INTO source_health (source_id, run_at, http, items, described, newest_hours, error) VALUES (${[h.source_id, h.run_at, h.http, h.items, h.described, h.newest_hours, h.error].map(lit).join(", ")});`);
+  for (const h of health) sql.push(`INSERT OR REPLACE INTO source_health (source_id, run_at, http, items, described, newest_hours, error, retry_after) VALUES (${[h.source_id, h.run_at, h.http, h.items, h.described, h.newest_hours, h.error, h.retry_after].map(lit).join(", ")});`);
   const cutoff = new Date(now - KEEP_DAYS * 864e5).toISOString();
   sql.push(`DELETE FROM story_sources WHERE story_id IN (SELECT id FROM stories WHERE first_seen < ${lit(cutoff)});`);
   sql.push(`DELETE FROM stories WHERE first_seen < ${lit(cutoff)};`);

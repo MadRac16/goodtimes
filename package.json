@@ -7,7 +7,7 @@
     "build:places": "node scripts/build-places.mjs",
     "load:sources": "node scripts/load-sources.mjs",
     "collect": "node collector/run.mjs",
-    "deploy:web": "wrangler pages deploy web --project-name goodtimes --branch main --commit-dirty=true",
+    "deploy:web": "wrangler pages deploy --branch main --commit-dirty=true",
     "db:schema": "wrangler d1 execute goodtimes --remote --file db/schema.sql --config worker/wrangler.toml"
   },
   "devDependencies": {
