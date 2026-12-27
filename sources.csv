@@ -1,0 +1,106 @@
+country,level,coverage,publisher,feed_url,role,status,ai_rewrite,photo,notes
+XX,international,World,BBC News World,https://feeds.bbci.co.uk/news/world/rss.xml,primary,active,yes,feed_image_with_credit,
+XX,international,World,BBC News Asia,https://feeds.bbci.co.uk/news/world/asia/rss.xml,primary,active,yes,feed_image_with_credit,
+XX,international,World,BBC News India,https://feeds.bbci.co.uk/news/world/asia/india/rss.xml,primary,active,yes,feed_image_with_credit,
+XX,international,World,AP via Flipboard: International,https://flipboard.com/@associatedpress/international-news-miluvhmaz.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+XX,international,World,Al Jazeera English,https://www.aljazeera.com/xml/rss/all.xml,primary,active,no,feed_image_with_credit,robots blocks AI crawlers; no feed photos
+XX,international,World,The Guardian World,https://www.theguardian.com/world/rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+XX,international,World,DW English,https://rss.dw.com/rdf/rss-en-all,primary,active,yes,feed_image_with_credit,no feed photos
+XX,international,World,France 24 English,https://www.france24.com/en/rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+XX,international,World,NPR World,https://feeds.npr.org/1004/rss.xml,primary,active,yes,feed_image_with_credit,no feed photos
+PK,international,Pakistan,Dawn,https://www.dawn.com/feeds/home,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+LK,international,Sri Lanka,EconomyNext,https://economynext.com/feed/,primary,active,yes,feed_image_with_credit,no feed photos
+BD,international,Bangladesh,REPLACEMENT NEEDED,,primary,todo,yes,feed_image_with_credit,Daily Star feed stale (~4 years); find a current Bangladesh feed
+NP,international,Nepal,REPLACEMENT NEEDED,,primary,todo,yes,feed_image_with_credit,Kathmandu Post /rss returned no feed; find correct feed or alternative
+IN,national,India,Times of India: Top stories,https://timesofindia.indiatimes.com/rssfeedstopstories.cms,primary,active,no,feed_image_with_credit,feed terms: personal/non-commercial
+IN,national,India,The Hindu: National,https://www.thehindu.com/news/national/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+IN,national,India,Hindustan Times: India,https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml,primary,active,no,feed_image_with_credit,feed terms: personal/non-commercial
+IN,national,India,NDTV: Top stories,https://feeds.feedburner.com/ndtvnews-top-stories,primary,active,yes,feed_image_with_credit,
+IN,national,India,NDTV: India,https://feeds.feedburner.com/ndtvnews-india-news,primary,active,yes,feed_image_with_credit,
+IN,national,India,News18: India,https://www.news18.com/commonfeeds/v1/eng/rss/india.xml,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+IN,national,India,Firstpost: India,https://www.firstpost.com/commonfeeds/v1/mfp/rss/india.xml,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+IN,national,India,Deccan Chronicle: Latest,https://www.deccanchronicle.com/rss_feed/,primary,active,yes,feed_image_with_credit,no feed photos
+IN,national,India,Mint: News,https://www.livemint.com/rss/news,primary,active,no,feed_image_with_credit,feed terms: personal/non-commercial
+IN,national,India,Business Standard: Top stories,https://www.business-standard.com/rss/home_page_top_stories.rss,primary,active,yes,feed_image_with_credit,no feed photos
+IN,national,India,Times of India: India,https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms,primary,active,no,feed_image_with_credit,few descriptions; per-item filter; feed terms: personal/non-commercial
+IN,national,India,The Economic Times: Top stories,https://economictimes.indiatimes.com/rssfeedstopstories.cms,primary,active,no,feed_image_with_credit,few descriptions; no photos; feed terms: personal/non-commercial
+IN,national,India,The Indian Express: India,https://indianexpress.com/section/india/feed/,rank_only,active,no,feed_image_with_credit,no descriptions; ranking signal only
+IN,national,India,India Today: India,https://www.indiatoday.in/rss/1206578,primary,retry,check,feed_image_with_credit,SSL error on local PC; retest from cloud
+IN,regional,Northeast India,Northeast Now,https://nenow.in/feed,primary,active,yes,feed_image_with_credit,
+IN,regional,Tripura,Tripura Chronicle,https://tripurachronicle.in/feed/,primary,active,yes,feed_image_with_credit,no feed photos
+IN,regional,Uttarakhand,Garhwal Post,https://garhwalpost.in/feed/,primary,active,yes,feed_image_with_credit,no feed photos
+IN,regional,Gujarat,DeshGujarat,https://www.deshgujarat.com/feed/,primary,active,yes,feed_image_with_credit,no feed photos
+IN,regional,India (cities),NDTV: Cities,https://feeds.feedburner.com/ndtvnews-cities-news,primary,active,yes,feed_image_with_credit,stories location-tagged; match to city by text
+IN,regional,South India,NDTV: South,https://feeds.feedburner.com/ndtvnews-south,primary,active,yes,feed_image_with_credit,
+IN,regional,Northeast India,India Today NE,https://www.indiatodayne.in/rss/home,primary,active,check,feed_image_with_credit,future-dated items: clamp to fetch time
+IN,regional,Karnataka,Deccan Herald,,primary,todo,yes,feed_image_with_credit,homepage had no auto-discoverable feed; find section feed URL
+IN,regional,South India,The New Indian Express,,primary,todo,yes,feed_image_with_credit,homepage had no auto-discoverable feed; find section feed URL
+IN,regional,South India,The News Minute,,primary,todo,yes,feed_image_with_credit,homepage had no auto-discoverable feed; find section feed URL
+IN,city,Mumbai,The Hindu Mumbai,https://www.thehindu.com/news/cities/Mumbai/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+IN,city,Delhi,The Hindu Delhi,https://www.thehindu.com/news/cities/Delhi/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+IN,city,Kolkata,The Hindu Kolkata,https://www.thehindu.com/news/cities/Kolkata/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+IN,city,Bengaluru,The Hindu Bangalore,https://www.thehindu.com/news/cities/Bangalore/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+IN,city,Chennai,The Hindu Chennai,https://www.thehindu.com/news/cities/Chennai/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+IN,city,Thiruvananthapuram,The Hindu Thiruvananthapuram,https://www.thehindu.com/news/cities/Thiruvananthapuram/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+IN,city,Kochi,The Hindu Kochi,https://www.thehindu.com/news/cities/Kochi/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+IN,city,Vijayawada,The Hindu Vijayawada,https://www.thehindu.com/news/cities/Vijayawada/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+IN,city,Hyderabad,The Hindu Hyderabad,https://www.thehindu.com/news/cities/Hyderabad/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+IN,city,Visakhapatnam,The Hindu Visakhapatnam,https://www.thehindu.com/news/cities/Visakhapatnam/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+IN,city,Puducherry,The Hindu Puducherry,https://www.thehindu.com/news/cities/Puducherry/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers
+IN,city,Madurai,The Hindu Madurai,https://www.thehindu.com/news/cities/Madurai/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers; ~18 described/pull
+IN,city,Coimbatore,The Hindu Coimbatore,https://www.thehindu.com/news/cities/Coimbatore/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers; ~22 described/pull
+IN,city,Tiruchirappalli,The Hindu Tiruchirapalli,https://www.thehindu.com/news/cities/Tiruchirapalli/feeder/default.rss,primary,active,no,feed_image_with_credit,robots blocks AI crawlers; ~21 described/pull
+IN,city,Mumbai,Hindustan Times Mumbai,https://www.hindustantimes.com/feeds/rss/cities/mumbai-news/rssfeed.xml,primary,active,no,feed_image_with_credit,feed terms: personal/non-commercial
+IN,city,Delhi,Hindustan Times Delhi,https://www.hindustantimes.com/feeds/rss/cities/delhi-news/rssfeed.xml,primary,active,no,feed_image_with_credit,feed terms: personal/non-commercial
+IN,city,Pune,Hindustan Times Pune,https://www.hindustantimes.com/feeds/rss/cities/pune-news/rssfeed.xml,primary,active,no,feed_image_with_credit,feed terms: personal/non-commercial
+IN,city,Lucknow,Hindustan Times Lucknow,https://www.hindustantimes.com/feeds/rss/cities/lucknow-news/rssfeed.xml,primary,active,no,feed_image_with_credit,feed terms: personal/non-commercial
+IN,city,Chandigarh,Hindustan Times Chandigarh,https://www.hindustantimes.com/feeds/rss/cities/chandigarh-news/rssfeed.xml,primary,active,no,feed_image_with_credit,feed terms: personal/non-commercial
+IN,city,Noida,Hindustan Times Noida,https://www.hindustantimes.com/feeds/rss/cities/noida-news/rssfeed.xml,primary,active,no,feed_image_with_credit,feed terms: personal/non-commercial
+IN,city,Gurugram,Hindustan Times Gurugram,https://www.hindustantimes.com/feeds/rss/cities/gurugram-news/rssfeed.xml,primary,active,no,feed_image_with_credit,feed terms: personal/non-commercial
+IN,city,Bengaluru,Hindustan Times Bengaluru,https://www.hindustantimes.com/feeds/rss/cities/bengaluru-news/rssfeed.xml,primary,active,no,feed_image_with_credit,thin; feed terms: personal/non-commercial
+IN,city,Kolkata,Hindustan Times Kolkata,https://www.hindustantimes.com/feeds/rss/cities/kolkata-news/rssfeed.xml,primary,active,no,feed_image_with_credit,thin; feed terms: personal/non-commercial
+IN,city,Jaipur,Hindustan Times Jaipur,https://www.hindustantimes.com/feeds/rss/cities/jaipur-news/rssfeed.xml,primary,active,no,feed_image_with_credit,thin; feed terms: personal/non-commercial
+IN,city,Bhopal,Hindustan Times Bhopal,https://www.hindustantimes.com/feeds/rss/cities/bhopal-news/rssfeed.xml,primary,active,no,feed_image_with_credit,thin; feed terms: personal/non-commercial
+IN,city,Patna,Hindustan Times Patna,https://www.hindustantimes.com/feeds/rss/cities/patna-news/rssfeed.xml,primary,active,no,feed_image_with_credit,thin; feed terms: personal/non-commercial
+IN,city,Ranchi,Hindustan Times Ranchi,https://www.hindustantimes.com/feeds/rss/cities/ranchi-news/rssfeed.xml,primary,active,no,feed_image_with_credit,thin; feed terms: personal/non-commercial
+IN,city,Dehradun,Hindustan Times Dehradun,https://www.hindustantimes.com/feeds/rss/cities/dehradun-news/rssfeed.xml,primary,active,no,feed_image_with_credit,thin; feed terms: personal/non-commercial
+IN,city,(many),Hindustan Times: real city feed list,https://www.hindustantimes.com/rss,primary,todo,no,feed_image_with_credit,41 guessed HT city URLs returned 0 items; take correct URLs from HT RSS page; feed terms: personal/non-commercial
+IN,city,Mumbai,Times of India Mumbai,http://timesofindia.indiatimes.com/rssfeeds/-2128838597.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Delhi,Times of India Delhi,http://timesofindia.indiatimes.com/rssfeeds/-2128839596.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Bengaluru,Times of India Bangalore,http://timesofindia.indiatimes.com/rssfeeds/-2128833038.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Hyderabad,Times of India Hyderabad,http://timesofindia.indiatimes.com/rssfeeds/-2128816011.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Chennai,Times of India Chennai,http://timesofindia.indiatimes.com/rssfeeds/2950623.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Prayagraj,Times of India Allahabad,http://timesofindia.indiatimes.com/rssfeeds/3947060.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Bhubaneswar,Times of India Bhubaneswar,http://timesofindia.indiatimes.com/rssfeeds/4118235.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Coimbatore,Times of India Coimbatore,http://timesofindia.indiatimes.com/rssfeeds/7503091.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Gurugram,Times of India Gurgaon,http://timesofindia.indiatimes.com/rssfeeds/6547154.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Guwahati,Times of India Guwahati,http://timesofindia.indiatimes.com/rssfeeds/4118215.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Kanpur,Times of India Kanpur,http://timesofindia.indiatimes.com/rssfeeds/3947067.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Kolkata,Times of India Kolkata,http://timesofindia.indiatimes.com/rssfeeds/-2128830821.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Ludhiana,Times of India Ludhiana,http://timesofindia.indiatimes.com/rssfeeds/3947051.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Mangaluru,Times of India Mangalore,http://timesofindia.indiatimes.com/rssfeeds/3942690.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Mysuru,Times of India Mysore,http://timesofindia.indiatimes.com/rssfeeds/3942693.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Noida,Times of India Noida,http://timesofindia.indiatimes.com/rssfeeds/8021716.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Pune,Times of India Pune,http://timesofindia.indiatimes.com/rssfeeds/-2128821991.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Panaji,Times of India Goa,http://timesofindia.indiatimes.com/rssfeeds/3012535.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Chandigarh,Times of India Chandigarh,http://timesofindia.indiatimes.com/rssfeeds/-2128816762.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Lucknow,Times of India Lucknow,http://timesofindia.indiatimes.com/rssfeeds/-2128819658.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Patna,Times of India Patna,http://timesofindia.indiatimes.com/rssfeeds/-2128817995.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Jaipur,Times of India Jaipur,http://timesofindia.indiatimes.com/rssfeeds/3012544.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Nagpur,Times of India Nagpur,http://timesofindia.indiatimes.com/rssfeeds/442002.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Rajkot,Times of India Rajkot,http://timesofindia.indiatimes.com/rssfeeds/3942663.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Ranchi,Times of India Ranchi,http://timesofindia.indiatimes.com/rssfeeds/4118245.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Surat,Times of India Surat,http://timesofindia.indiatimes.com/rssfeeds/3942660.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Surat,Times of India Surat (alt),http://timesofindia.indiatimes.com/rssfeeds/3942695.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Vadodara,Times of India Vadodara,http://timesofindia.indiatimes.com/rssfeeds/3942666.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Varanasi,Times of India Varanasi,http://timesofindia.indiatimes.com/rssfeeds/3947071.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Thane,Times of India Thane,http://timesofindia.indiatimes.com/rssfeeds/3831863.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Thiruvananthapuram,Times of India Thiruvananthapuram,http://timesofindia.indiatimes.com/rssfeeds/878156304.cms,primary,active,no,feed_image_with_credit,per-item description filter; many items headline-only; feed terms: personal/non-commercial
+IN,city,Mumbai,The Indian Express Mumbai,https://indianexpress.com/section/cities/mumbai/feed/,rank_only,active,no,feed_image_with_credit,no descriptions; ranking signal only
+IN,city,Delhi,The Indian Express Delhi,https://indianexpress.com/section/cities/delhi/feed/,rank_only,active,no,feed_image_with_credit,no descriptions; ranking signal only
+IN,city,Pune,The Indian Express Pune,https://indianexpress.com/section/cities/pune/feed/,rank_only,active,no,feed_image_with_credit,no descriptions; ranking signal only
+IN,city,Lucknow,The Indian Express Lucknow,https://indianexpress.com/section/cities/lucknow/feed/,rank_only,active,no,feed_image_with_credit,no descriptions; ranking signal only
+IN,city,Kolkata,The Indian Express Kolkata,https://indianexpress.com/section/cities/kolkata/feed/,rank_only,active,no,feed_image_with_credit,no descriptions; ranking signal only
+IN,city,Chandigarh,The Indian Express Chandigarh,https://indianexpress.com/section/cities/chandigarh/feed/,rank_only,active,no,feed_image_with_credit,no descriptions; ranking signal only
+IN,city,Ahmedabad,The Indian Express Ahmedabad,https://indianexpress.com/section/cities/ahmedabad/feed/,rank_only,active,no,feed_image_with_credit,no descriptions; ranking signal only
+IN,city,Bengaluru,The Indian Express Bengaluru,https://indianexpress.com/section/cities/bangalore/feed/,rank_only,active,no,feed_image_with_credit,no descriptions; ranking signal only
