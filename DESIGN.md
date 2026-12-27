@@ -9,7 +9,7 @@
 1. **Top strip:** date · weather (icon, °C, condition, city) · Reset button (right).
 2. **Masthead:** "The GoodTimes", centred, with the tagline in italics below and a double rule.
 3. **Controls bar:**
-   - City search, with the dropdown attached directly below the field (same width, no gap, light theme). Each row shows the place name in bold, then "Area of Mumbai" or the state in muted text. The last row is "Search all places…" (Photon). Keyboard support: ↑/↓/Enter/Esc.
+   - City search, with the dropdown attached directly below the field (same width, no gap, light theme). Each row shows the place name in bold, then "Area of Mumbai" or the state in muted text. If nothing matches, one muted row: "Not found — try the nearest town." (No "Search all places" row; see SPEC §3.1.) Keyboard support: ↑/↓/Enter/Esc.
    - Topic chips (toggle) and a **separate** "Select all" button.
    - Length: segmented control Short | Medium | Detailed.
 4. **Thought of the day:** one italic line plus the author, between rules.

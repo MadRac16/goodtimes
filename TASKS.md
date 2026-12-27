@@ -7,7 +7,7 @@ Run one task per Builder session. Plan in **Ask** mode, then build in **Agent** 
 | T0 | Verify the current free-tier limits for Workers (CPU per invocation, Cron), D1, KV, Pages, Workers AI and Groq, plus Open-Meteo and Photon usage policies. Write them in `LIMITS.md` and choose the collector host (Worker in batches, or the GitHub Actions fallback). | `LIMITS.md` with sources and a decision. |
 | T1 | Create the repo scaffold: Pages front end, Worker (`wrangler.toml`), D1 schema from DESIGN.md, self-hosted fonts, and deploy a blank page. | The live URL shows the masthead with the correct fonts and colours. |
 | T2 | Write a place-index build script (GeoNames IN, alternate names, sound key, parent city, state) and shard the output. | The script runs locally and the output is under 5 MB in total. |
-| T3 | Build city search on the front end (attached light dropdown, typo tolerance, Photon on click only). | All 50 searches in SPEC §9.1 pass, using an automated test page. |
+| T3 | Build city search on the front end (attached light dropdown, typo tolerance; no outside place search, see SPEC §3.1). | All 50 searches in SPEC §9.1 pass, using an automated test page. |
 | T4 | Write a source loader that imports `sources.csv` into D1. | Row count = 105, and only active/retry rows are selected. |
 | T5 | Build the collector: fetch with the honest User-Agent, parse RSS/Atom/RDF, per-story filter, date clamp, de-duplication, topic tagging and city matching. Store the results and write `source_health`. | One run stores stories; no stored story has a description under 8 words; the health table is filled. |
 | T6 | Add source health auto-disable, the `/status` page, and the hourly schedule (GitHub Actions, per T0). | A forced-fail source is disabled after 6 runs. |

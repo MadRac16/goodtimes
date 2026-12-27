@@ -12,7 +12,7 @@ A free, public, English-only personalised newspaper for India. The reader types 
 | **v3.1** | **Only Detailed uses AI.** Short = first sentence of the publisher summary; Medium = full publisher summary + "Also reported by". AI budget spent on Detailed only. |
 
 ## 3. Must-have (v1 launch)
-1. **City search**: India places from GeoNames, spelling tolerant (Navasari→Navsari, Bombay→Mumbai, dad→Dadar). The dropdown is attached to the search field, light theme, with no "type 2 letters" helper. Areas (Dadar, Borivali, Adajan) use their parent city's edition. Duplicate names show the state (Aurangabad, Maharashtra / Bihar). "Search all places" calls Photon only on click. Must pass the 50-search test (§9).
+1. **City search**: India places from GeoNames, spelling tolerant (Navasari→Navsari, Bombay→Mumbai, dad→Dadar). The dropdown is attached to the search field, light theme, with no "type 2 letters" helper. Areas (Dadar, Borivali, Adajan) use their parent city's edition. Duplicate names show the state (Aurangabad, Maharashtra / Bihar). Places not in the built-in list show "Not found — try the nearest town" (no outside place-search service: Photon blocks all *.pages.dev sites, owner decision 27 Dec 2026). Must pass the 50-search test (§9).
 2. **Topics**: City, India, World, Business, Technology, Sports, Entertainment, Science, Health. Select all is a **separate** button.
 3. **Lengths**: Short, Medium, Detailed (see §5).
 4. **Edition**: City section, then India, then World, each filtered by topic. Every story has a headline, description, source name, time and a link to the publisher. A photo appears only when the feed provides one.

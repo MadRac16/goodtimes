@@ -43,6 +43,12 @@ test("one letter shows edition cities, with no helper message", { skip }, async 
   assert.ok(r.length > 0 && r.every((p) => p.edition.id === p.id && /^m/i.test(p.name)), JSON.stringify(r.map((p) => p.name)));
 });
 
+test("no outside place-search service is called; unknown text finds nothing", { skip }, async () => {
+  const src = readFileSync(new URL("../web/js/search.js", import.meta.url), "utf8");
+  assert.doesNotMatch(src, /https?:\/\//);
+  assert.deepEqual(await places.search("zzqx"), []);
+});
+
 test("places beyond 20 km get the nearest edition with a distance (Indore)", { skip }, async () => {
   const indore = (await places.search("Indore")).find((p) => p.name === "Indore");
   assert.ok(indore.distanceKm > 20, JSON.stringify(indore));

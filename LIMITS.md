@@ -77,6 +77,7 @@ Returns HTTP 429 when exceeded. The exact limits for your account are shown on t
 - "Please be fair — extensive usage will be throttled". There's no uptime guarantee.
 - Data comes from OpenStreetMap, so show "© OpenStreetMap contributors" with the results.
 - We call it only when the reader clicks "Search all places", as SPEC §3.1 requires.
+- **Update 27 Dec 2026 (T3):** Photon returns **403 Forbidden** to every request from a `*.pages.dev` site (checked with the `Referer` header: pages.dev → 403; github.io, workers.dev, custom domains → 200). We do not work around the block. Owner decision: drop "Search all places"; the built-in GeoNames list (43,956 places) is the only place search. Nominatim was considered: allowed for click-only use at ≤1 request/s, but not chosen.
 
 ## 2. Load estimate (`sources.csv`: 98 active + 1 retry = 99 feeds per hour)
 | Resource | Estimate | Free limit | Use |
