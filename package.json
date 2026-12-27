@@ -6,11 +6,15 @@
     "test": "node --test tests/",
     "build:places": "node scripts/build-places.mjs",
     "load:sources": "node scripts/load-sources.mjs",
+    "collect": "node collector/run.mjs",
     "deploy:web": "wrangler pages deploy web --project-name goodtimes --branch main --commit-dirty=true",
     "db:schema": "wrangler d1 execute goodtimes --remote --file db/schema.sql --config worker/wrangler.toml"
   },
   "devDependencies": {
     "adm-zip": "^0.5.18",
     "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.2"
   }
 }

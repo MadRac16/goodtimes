@@ -60,6 +60,7 @@ Accounts, comments, other languages, places outside India, push notifications, p
 ## 8. Architecture (verify free-tier limits in T0)
 - **Front end:** Cloudflare Pages (static HTML/CSS/JS, self-hosted fonts).
 - **Collector:** Cloudflare Worker on an hourly Cron Trigger. It processes sources in batches across several invocations so it stays within free CPU limits. **Fallback if T0 shows the limits are too tight:** run the collector in GitHub Actions (hourly schedule, public repo) and write results to D1 through the Cloudflare API.
+- **Collector (T5):** `npm run collect` (`collector/`). Max 6 feeds at a time, 15 s timeout. Topics: publisher category tags → link section → keywords → "general". City matching covers the 56 §6 cities using place-index names and other names. Stories are kept 4 days and health rows 14 days.
 - **Storage:** D1 holds `sources`, `source_health`, `stories`, `story_sources` and `editions` (pre-built per city each hour by the collector). No KV: the free 1,000 writes/day is too tight (T0, LIMITS.md).
 - **API Worker:** `GET /api/edition?city=<id>&topics=..&len=..` returns the edition from the edge cache (1 h), or reads it from the D1 `editions` table. Also `/api/places?q=` and `/status`.
 - **T0 decision:** the collector runs in GitHub Actions (the fallback above), because Workers Free allows only 10 ms of CPU per run. See LIMITS.md.

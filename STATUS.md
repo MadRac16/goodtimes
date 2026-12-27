@@ -1,11 +1,11 @@
 # STATUS â€” The GoodTimes
-- **Milestone:** T4 done (sources in live D1: 105 rows, 99 collectable). Live: https://goodtimes-9sm.pages.dev · test page: /test/search (hidden). Version: none yet.
+- **Milestone:** T5 done (collector: 1 live run stored 998 stories, 95/99 feeds OK, health 99 rows). Live: https://goodtimes-9sm.pages.dev · /test/search (hidden). Version: none yet.
 - **Done:** T0 limits; T1 scaffold + Pages + D1 schema; T2 place index (43,956 places, 3.09 MB); T3 search box (web/js/search.js), 50/50 SPEC searches pass live.
-- **Next 3 actions:** 1) owner pushes 2) T5 collector in GitHub Actions (use SELECT_COLLECTABLE + aiAllowed from scripts/load-sources.mjs) 3) T6 health auto-disable.
-- **Deploy:** `npm run deploy:web`; `npm run build:places`; `npm run load:sources` (edit sources.csv, then run); `npm test` (set SITE_URL for live checks). Cloudflare login: `wrangler login --browser=false`, open link in Opera.
+- **Next 3 actions:** 1) owner pushes 2) T6 health auto-disable + /status + hourly GitHub Actions (needs Cloudflare API token as a GitHub secret) 3) T7 edition builder.
+- **Deploy:** `npm run deploy:web`; `npm run build:places`; `npm run load:sources`; `npm run collect` (-- --dry-run to test); `npm test` (set SITE_URL for live checks). Cloudflare login: `wrangler login --browser=false`, open link in Opera.
 - **Key decisions:** collector = GitHub Actions hourly at :17; editions in D1 + edge cache (no KV); AI stop 9,000 Neurons / 90 Groq calls a day (confirm T10); places within 20 km of an edition city are its areas (size-weighted; Kalyanâ†’Thane; Mulund/Bhandupâ†’Mumbai via data/place_extras.csv); ai_rewrite=check counts as no; no outside place search (Photon blocks *.pages.dev; owner chose B); places >20 km get nearest edition + distance.
 - **Identity:** commits as MadRac16 (359146912+MadRac16@users.noreply.github.com), repo-local only; owner pushes from own cmd with device-code sign-in.
-- **Open issues:** GeoNames credit due on About page (T12).
+- **Open issues:** GeoNames credit on About page (T12). 4 feeds refuse us (403: Firstpost, News18, Business Standard, Deccan Chronicle; EconomyNext 500 once) ? T6 back-off. ~92% of stories are "general" (feeds are general/city news; topic feeds can be added in T11). Single-sentence descriptions make Short = Medium (check T7 test 10).
 - **Borrowed PC rule:** at every "end session": `git credential-manager github logout MadRac16`, `wrangler logout`, owner signs out of GitHub and Cloudflare in Opera.
 - **Techniques adopted:** git checkpoints; tests first; one search module shared by browser, test page and Node tests; secrets only in GitHub Actions secrets.
-- **Tests:** 20/20 pass (incl. 50 SPEC searches + live site); browser test page 50/50 + 3/3 extras. **Last security review:** none yet.
+- **Tests:** 30/30 pass (incl. 50 SPEC searches + live site); browser test page 50/50 + 3/3 extras. **Last security review:** none yet.
