@@ -1,0 +1,10 @@
+name = "goodtimes-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Free plan only. No Cron Triggers: the collector runs in GitHub Actions (LIMITS.md).
+
+[[d1_databases]]
+binding = "DB"
+database_name = "goodtimes"
+database_id = "894a9acc-87ab-4158-8761-f74c5e9f4352"

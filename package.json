@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/",
-    "deploy:web": "wrangler pages deploy web --project-name goodtimes --branch main",
+    "deploy:web": "wrangler pages deploy web --project-name goodtimes --branch main --commit-dirty=true",
     "db:schema": "wrangler d1 execute goodtimes --remote --file db/schema.sql --config worker/wrangler.toml"
   },
   "devDependencies": {
