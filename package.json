@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test \"tests/*.test.mjs\"",
     "build:places": "node scripts/build-places.mjs",
     "load:sources": "node scripts/load-sources.mjs",
     "collect": "node collector/run.mjs",
