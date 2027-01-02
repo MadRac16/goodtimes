@@ -1,7 +1,7 @@
 # STATUS — The GoodTimes
-- **Milestone:** T6 done + hourly fix: Cloudflare Worker goodtimes-trigger (cron :17) presses Run workflow on GitHub; GitHub schedule :47 is backup (skips if run <45 min ago). Waiting: owner adds GITHUB_TOKEN secret in Cloudflare + push.
+- **Milestone:** T6 done. Hourly runs reliable: Cloudflare goodtimes-trigger (cron :17 UTC) dispatches GitHub "Collect news" (first dispatched run 2 Jan 11:47 IST, success); GitHub schedule :47 is backup.
 - **Done:** T0 limits; T1 scaffold + Pages + D1 schema; T2 place index (43,956 places, 3.09 MB); T3 search box (web/js/search.js), 50/50 SPEC searches pass live.
-- **Next 3 actions:** 1) owner: GitHub fine-grained token ? Cloudflare secret GITHUB_TOKEN on goodtimes-trigger; push 2) verify runs at :17 on GitHub 3) T7 edition builder.
+- **Next 3 actions:** 1) T7 edition builder 2) T8 front-end rendering 3) renew GitHub trigger token before Jan 2028.
 - **Deploy:** `npm run deploy:web`; `npm run build:places`; `npm run load:sources`; `npm run collect` (-- --dry-run, -- --only <id>); `npm run deploy:web` deploys site + functions (root wrangler.toml); `npm test` (set SITE_URL for live checks). Cloudflare login: `wrangler login --browser=false`, open link in Opera.
 - **Key decisions:** collector = GitHub Actions hourly at :17; editions in D1 + edge cache (no KV); AI stop 9,000 Neurons / 90 Groq calls a day (confirm T10); places within 20 km of an edition city are its areas (size-weighted; Kalyan→Thane; Mulund/Bhandup→Mumbai via data/place_extras.csv); ai_rewrite=check counts as no; no outside place search (Photon blocks *.pages.dev; owner chose B); places >20 km get nearest edition + distance.
 - **Identity:** commits as MadRac16 (359146912+MadRac16@users.noreply.github.com), repo-local only; owner pushes from own cmd with device-code sign-in.
