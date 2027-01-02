@@ -36,7 +36,7 @@ Visible focus rings in the accent colour, the combobox uses ARIA (`role=combobox
 - `source_health(source_id, run_at, http, items, described, newest_hours, error)`
 - `stories(id, title, short_text, medium_text, detailed_json, image_url, image_credit, topic, level, city_id, published_at, first_seen, rank)`
 - `story_sources(story_id, source_id, url, description)`
-- `editions(city_id, built_at, json)`: one row per city, rebuilt hourly by the collector. The JSON holds all topics and lengths, which the browser filters. Served through the edge cache for 1 h (no KV; see LIMITS.md).
+- `editions(city_id, built_at, json)`: rebuilt hourly by the collector. Each edition (56 cities + `_india` + `_world`) is stored as ~20 KB pieces keyed `<id>#0`, `<id>#1`, … (D1 100 KB statement limit); `/api/edition` joins them. Served through the edge cache until the next build (no KV; see LIMITS.md).
 
 ## Mockup
 `mockup.html` is a visual and interaction reference only. It uses sample stories and a small sample place list, and makes no network calls apart from Google Fonts.

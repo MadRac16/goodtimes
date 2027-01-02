@@ -13,7 +13,7 @@ export function loadCities(placesDir = new URL("../web/places/", import.meta.url
     const entries = existsSync(file) ? read(`${shardOf(name)}.json`) : [];
     const e = rankPlaces(entries, name, ids, 5).find((x) => normalize(x[1]) === normalize(name) || x[7].some((a) => normalize(a) === normalize(name)));
     if (!e) throw new Error(`City not in place index: ${name}`);
-    list.push({ id: String(e[0]), name, aliases: e[7] });
+    list.push({ id: String(e[0]), name, aliases: e[7], state: meta.states[e[2]], lat: e[4], lon: e[5] });
   }
   const byName = new Map(list.map((c) => [c.name, c]));
   const thin = new Set(THIN_CITIES.map((n) => byName.get(n).id));

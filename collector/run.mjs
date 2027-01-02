@@ -8,6 +8,19 @@ import { SELECT_COLLECTABLE } from "../scripts/load-sources.mjs";
 import { processRun, KEEP_DAYS } from "./process.mjs";
 import { loadCities } from "./cities.mjs";
 import { decideHealth, healthSql, retryAfter, RETRY_DAYS, BAD_RUNS } from "./health.mjs";
+import { toStories, buildEditions, editionsSql, EDITION_ROWS_SQL } from "./editions.mjs";
+
+async function buildAndWriteEditions(dry) {
+  const rows = query(EDITION_ROWS_SQL(new Date(Date.now() - 72 * 3.6e6).toISOString()));
+  const { editions, tiers } = buildEditions(toStories(rows), loadCities().list);
+  const count = (t) => [...tiers.values()].filter((x) => x === t).length;
+  const sql = editionsSql(editions);
+  const biggest = Math.max(...sql.split("\n").map((l) => l.length));
+  console.log(`Editions: ${Object.keys(editions).length} · strong ${count("strong")}, thin ${count("thin")}, missing ${count("missing")} · ${sql.split("\n").filter((l) => l.startsWith("INSERT")).length} pieces, largest ${Math.round(biggest / 1024)} KB`);
+  if (biggest > 95000) throw new Error("An edition row is over D1's 100 KB statement limit");
+  if (!dry) writeSql(sql);
+  return editions;
+}
 
 export const USER_AGENT = "GoodTimesBot/1.0 (+https://goodtimes-9sm.pages.dev/about)";
 const ROOT = new URL("../", import.meta.url);
@@ -80,6 +93,7 @@ async function main() {
   const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1].split(",").map(Number) : null;
   const started = Date.now();
   const now = new Date();
+  if (process.argv.includes("--editions-only")) { await buildAndWriteEditions(dry); return; }
   if (process.argv.includes("--skip-if-recent")) {
     const minutes = Number(process.argv[process.argv.indexOf("--skip-if-recent") + 1]);
     const last = query("SELECT MAX(run_at) AS last FROM source_health")[0]?.last;
@@ -117,6 +131,7 @@ async function main() {
   if (dry) { console.log("Dry run: nothing written."); return; }
   const how = writeSql(sql);
   console.log(`Written to D1 (${how}) in ${Math.round((Date.now() - started) / 1000)} s.`);
+  await buildAndWriteEditions(false);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e.message); process.exit(1); });
