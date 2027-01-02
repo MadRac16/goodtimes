@@ -34,7 +34,7 @@ test("tiers from live data: 8+ own = strong, 1–7 thin (+ state fill), 0 = near
   assert.equal(editions["1"].stories.length, 8);
   assert.equal(editions["2"].stories.length, 2, "own story + Maharashtra fill");
   assert.equal(editions["2"].stories[1].fill, "Maharashtra");
-  assert.deepEqual(editions["4"].city.nearest, { id: "2", name: "Nagpur", km: 376 }, "nearest strong OR thin city");
+  assert.deepEqual(editions["4"].city.nearest, { id: "2", name: "Nagpur", km: 376, lat: 21.15, lon: 79.09 }, "nearest strong OR thin city");
   assert.equal(editions["3"].city.nearest.name, "Pune");
   assert.equal(editions._india.stories.length, 2);
   assert.equal(editions._world.stories.length, 1);

@@ -20,6 +20,7 @@ test("no external font or script calls (fonts are self-hosted)", () => {
 });
 
 test("theme uses the DESIGN.md palette", () => {
+  assert.match(css, /\.ctl>div\{min-width:0\}/, "controls must not widen the page on phones");
   for (const c of ["#1f1c19", "#24201c", "#3a332c", "#efe6d6", "#b9ad99", "#e07a6c", "#f6f1e4", "#ecdcc0", "#8a2b1f"]) {
     assert.ok(css.includes(c), `missing colour ${c}`);
   }

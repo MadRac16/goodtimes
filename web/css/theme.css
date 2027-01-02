@@ -24,6 +24,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .mast p{margin:6px 0 0;font-style:italic;color:var(--mu)}
 
 .ctl{display:grid;grid-template-columns:minmax(220px,1fr) 2fr auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--rule)}
+.ctl>div{min-width:0}
 .lbl{display:block;color:var(--mu);margin-bottom:4px}
 .sb{position:relative}
 .sb input{width:100%;font:inherit;padding:10px 12px;background:var(--sf);color:var(--ink);border:1px solid var(--rule);border-radius:3px}
@@ -36,9 +37,64 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .dd li.note{cursor:default;color:#6b5f4d;font-size:13px}
 @media (max-width:1024px){.ctl{grid-template-columns:1fr}}
 
+a{color:inherit}
+button{cursor:pointer;background:none;color:var(--ink);border:1px solid var(--rule);padding:6px 12px;border-radius:3px}
+button:hover{border-color:var(--mu)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mu);border-bottom:1px solid var(--rule);padding-bottom:8px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{border:1px solid var(--rule);padding:5px 10px;border-radius:14px;color:var(--mu)}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.chip.sa{margin-left:8px;border-color:var(--ac);color:var(--ac)}
+.seg{display:flex}
+.seg button{border-radius:0}
+.seg button+button{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.thought{text-align:center;font-style:italic;padding:10px;border-bottom:1px solid var(--rule);color:var(--mu)}
+.banner{background:var(--sf);border-left:3px solid var(--ac);padding:8px 12px;margin:12px 0;color:var(--mu)}
+h2.sec{font:500 15px var(--f-label);letter-spacing:.12em;text-transform:uppercase;border-bottom:2px solid var(--ink);padding:18px 0 4px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border-bottom:1px solid var(--rule);padding-bottom:14px;min-width:0}
+.card.lead{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.card h3{font:700 21px/1.25 var(--f-head);margin:4px 0 8px}
+.card.lead h3{font-size:32px}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{color:var(--ac)}
+.card p{margin:0 0 8px}
+.ph{display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#4a3f35,#2c2621);border-radius:2px;overflow:hidden;margin-bottom:8px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tl{color:var(--ac);font:500 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.meta,.also{color:var(--mu);font-size:13px}
+.more a{color:var(--ac)}
+.kp{background:var(--sf);padding:8px 12px 8px 28px;margin:6px 0}
+.sub{font:500 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:8px 0 2px}
+.empty{color:var(--mu);font-style:italic}
+.welcome{max-width:640px;margin:10px auto}
+.welcome ol{padding-left:22px}
+.go{background:var(--ac);border-color:var(--ac);color:var(--bg);padding:10px 18px;font-size:14px}
+.hint{color:var(--mu);font-size:13px;margin-top:6px}
+.sk .ph{animation:pulse 1.4s ease-in-out infinite}
+.sk p{height:12px;background:var(--sf);border-radius:2px;margin:10px 0}
+.sk p+p{width:60%}
+@keyframes pulse{50%{opacity:.5}}
+footer{margin-top:30px;border-top:1px solid var(--rule);padding-top:10px;color:var(--mu);font-size:13px}
+@media (max-width:1024px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.card.lead{display:block}.card.lead h3{font-size:26px}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}}
+@media (prefers-reduced-motion:reduce){.sk .ph{animation:none}}
+
 @media print{
-  body{background:#fff;color:#000}
+  body{background:#fff;color:#000;font-size:11pt}
+  .wrap{max-width:none;padding:0}
   .mast{border-color:#000}
-  .mast p{color:#000}
-  .ctl{display:none}
+  .mast p,.meta,.also,.thought,.top,footer{color:#333}
+  .ctl,.top button,.banner,.welcome,.sk{display:none}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .card,.card.lead{display:block;break-inside:avoid;border-color:#999}
+  .card.lead h3{font-size:22pt}
+  .card h3 a{color:#000}
+  .ph{max-width:45%;background:none}
+  .card:not(.lead) .ph{display:none}
+  .tl,.sub,.more a{color:var(--print-ac)}
+  .kp{background:#f2f2f2}
+  h2.sec{border-color:#000}
 }

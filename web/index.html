@@ -7,26 +7,23 @@
 <meta name="description" content="Trusted news, tailored to your interests.">
 <meta name="theme-color" content="#1f1c19">
 <link rel="preload" href="/fonts/unifrakturmaguntia-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/pt-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/theme.css">
 </head>
 <body>
 <div class="wrap">
+  <div class="top"><span id="dt"></span><span id="wx" hidden></span><button type="button" id="reset">Reset</button></div>
   <header class="mast"><h1>The GoodTimes</h1><p>Trusted news, tailored to your interests.</p></header>
   <section class="ctl" aria-label="Edition settings">
     <div class="sb" id="sb"><label class="lbl" for="q">Your city</label>
       <input id="q" role="combobox" aria-expanded="false" aria-controls="dd" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type your city or area">
       <ul class="dd" id="dd" role="listbox" aria-label="Places" hidden></ul></div>
+    <div><span class="lbl" id="tl-topics">Topics</span><div class="chips" id="chips" role="group" aria-labelledby="tl-topics"></div></div>
+    <div><span class="lbl" id="tl-len">Length</span><div class="seg" id="seg" role="group" aria-labelledby="tl-len"></div></div>
   </section>
+  <div class="thought" id="th" hidden></div>
   <main id="edition" aria-live="polite"></main>
+  <footer><a href="/status">Sources &amp; status</a> · <span id="upd"></span></footer>
 </div>
-<script type="module">
-  import { attachCombobox } from "/js/search.js";
-  const $ = (id) => document.getElementById(id);
-  attachCombobox({ input: $("q"), list: $("dd"), box: $("sb"), onPick: (place) => {
-    window.goodtimesCity = place;
-    document.dispatchEvent(new CustomEvent("citychange", { detail: place }));
-  } });
-</script>
+<script type="module" src="/js/app.js"></script>
 </body>
 </html>

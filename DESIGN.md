@@ -19,7 +19,7 @@
 6. **Footer:** About · Sources & status (`/status`) · "Edition updated hh:mm IST".
 
 ## States
-- **First visit:** empty search with the placeholder "Type your city or area", all topics on, Medium.
+- **First visit (owner decision, T8):** a Welcome step asks for city, topics and length first; "Show my paper" is enabled once a city is chosen. No news shows until then. Later visits open straight to the saved paper; changes apply immediately.
 - **Loading:** 6 grey skeleton cards.
 - **Fallback city:** a banner above City: "Nearest local edition: Pune (≈ 120 km)".
 - **Empty topic in a section:** "No new <topic> stories this hour."

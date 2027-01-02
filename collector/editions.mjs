@@ -76,7 +76,7 @@ export function buildEditions(stories, cities, now = new Date()) {
       const options = cities.filter((o) => tiers.get(o.id) !== "missing");
       const best = options.reduce((b, o) => (!b || km(c.lat, c.lon, o.lat, o.lon) < km(c.lat, c.lon, b.lat, b.lon) ? o : b), null);
       if (best) {
-        nearest = { id: best.id, name: best.name, km: Math.round(km(c.lat, c.lon, best.lat, best.lon)) };
+        nearest = { id: best.id, name: best.name, km: Math.round(km(c.lat, c.lon, best.lat, best.lon)), lat: best.lat, lon: best.lon };
         section = citySection.get(best.id);
       }
     }
