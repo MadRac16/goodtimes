@@ -27,6 +27,9 @@ function d1(args) {
 }
 const query = (sql) => JSON.parse(d1(["--command", sql.replace(/\s+/g, " ")]))[0].results;
 
+// The GitHub schedule is only a backup for the Cloudflare trigger: skip if a run already happened recently.
+export const shouldSkip = (lastRunIso, now, minutes) => Boolean(lastRunIso) && now - new Date(lastRunIso) < minutes * 6e4;
+
 async function fetchFeed(source) {
   const fetchedAt = new Date();
   try {
@@ -77,6 +80,11 @@ async function main() {
   const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1].split(",").map(Number) : null;
   const started = Date.now();
   const now = new Date();
+  if (process.argv.includes("--skip-if-recent")) {
+    const minutes = Number(process.argv[process.argv.indexOf("--skip-if-recent") + 1]);
+    const last = query("SELECT MAX(run_at) AS last FROM source_health")[0]?.last;
+    if (shouldSkip(last, now, minutes)) { console.log(`Skipped: last collection ${last} is under ${minutes} min old.`); return; }
+  }
   const retryCutoff = new Date(now - RETRY_DAYS * 864e5).toISOString();
   // Collectable sources, plus switched-off ones due for their weekly retry.
   let sources = query(SELECT_COLLECTABLE.replace("AND health_disabled_at IS NULL", `AND (health_disabled_at IS NULL OR health_disabled_at < '${retryCutoff}')`)

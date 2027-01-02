@@ -1,11 +1,11 @@
 # STATUS â€” The GoodTimes
-- **Milestone:** T6 done. Hourly collector live on GitHub Actions (first run 28 Dec 15:32 IST, success). Live: https://goodtimes-9sm.pages.dev · /status · /test/search.
+- **Milestone:** T6 done + hourly fix: Cloudflare Worker goodtimes-trigger (cron :17) presses Run workflow on GitHub; GitHub schedule :47 is backup (skips if run <45 min ago). Waiting: owner adds GITHUB_TOKEN secret in Cloudflare + push.
 - **Done:** T0 limits; T1 scaffold + Pages + D1 schema; T2 place index (43,956 places, 3.09 MB); T3 search box (web/js/search.js), 50/50 SPEC searches pass live.
-- **Next 3 actions:** 1) owner pushes test fix 2) confirm Tests workflow green on GitHub 3) T7 edition builder.
+- **Next 3 actions:** 1) owner: GitHub fine-grained token ? Cloudflare secret GITHUB_TOKEN on goodtimes-trigger; push 2) verify runs at :17 on GitHub 3) T7 edition builder.
 - **Deploy:** `npm run deploy:web`; `npm run build:places`; `npm run load:sources`; `npm run collect` (-- --dry-run, -- --only <id>); `npm run deploy:web` deploys site + functions (root wrangler.toml); `npm test` (set SITE_URL for live checks). Cloudflare login: `wrangler login --browser=false`, open link in Opera.
 - **Key decisions:** collector = GitHub Actions hourly at :17; editions in D1 + edge cache (no KV); AI stop 9,000 Neurons / 90 Groq calls a day (confirm T10); places within 20 km of an edition city are its areas (size-weighted; Kalyanâ†’Thane; Mulund/Bhandupâ†’Mumbai via data/place_extras.csv); ai_rewrite=check counts as no; no outside place search (Photon blocks *.pages.dev; owner chose B); places >20 km get nearest edition + distance.
 - **Identity:** commits as MadRac16 (359146912+MadRac16@users.noreply.github.com), repo-local only; owner pushes from own cmd with device-code sign-in.
-- **Open issues:** GeoNames credit on About page (T12). This PC's company proxy blocks wrangler bulk upload; collector falls back to small pieces. ~92% stories "general" (T11). Short = Medium for single-sentence descriptions (T7 test 10).
+- **Open issues:** GeoNames credit (T12). GitHub drops most scheduled runs (16 of ~120 in 5 days) ? fixed by Cloudflare trigger. 22 feeds switched off: 15 refuse GitHub servers (403; incl. all 9 Indian Express rank_only), 7 empty/headline-only (HT Bengaluru/Bhopal/Dehradun/Jaipur/Kolkata/Ranchi, TOI Goa/Patna, India Today) ? T11. ~92% "general" (T11). Short = Medium for 1-sentence descriptions (T7).
 - **Borrowed PC rule:** at every "end session": `git credential-manager github logout MadRac16`, `wrangler logout`, owner signs out of GitHub and Cloudflare in Opera.
 - **Techniques adopted:** git checkpoints; tests first; one search module shared by browser, test page and Node tests; secrets only in GitHub Actions secrets.
-- **Tests:** 38/38 pass (incl. 50 SPEC searches + live site); browser test page 50/50 + 3/3 extras. **Last security review:** none yet.
+- **Tests:** 41/41 pass (incl. 50 SPEC searches + live site); browser test page 50/50 + 3/3 extras. **Last security review:** none yet.

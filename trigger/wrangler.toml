@@ -1,0 +1,8 @@
+# Free-plan Cron Trigger (1 of 5). Presses "Run workflow" on GitHub at :17 every hour (UTC). No bindings.
+name = "goodtimes-trigger"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+crons = ["17 * * * *"]
